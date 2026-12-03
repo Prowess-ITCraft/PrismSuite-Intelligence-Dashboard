@@ -81,6 +81,15 @@ async function getDashboardData() {
     cves: cveRows.map((item) => ({ id: item.id, name: item.name, cvss: numberOrNull(item.cvss), affectedReports: Number(item.affectedReports || 0) })),
   };
 }
+app.get("/api/certin-directory", async (_req, res) => {
+  try {
+    const filePath = path.resolve(__dirname, "..", "data", "certin", "directory.json");
+    res.json(JSON.parse(await fs.readFile(filePath, "utf8")));
+  } catch (error) {
+    console.error("CERT-In directory read failed:", error.message);
+    res.status(500).json({ error: "CERT-In directory data is temporarily unavailable." });
+  }
+});
 app.get("/api/health", (_req, res) => res.json({ status: "ok" }));
 app.get("/api/dashboard", async (_req, res) => {
   try { res.json(await getDashboardData()); }

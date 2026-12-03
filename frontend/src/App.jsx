@@ -10,6 +10,7 @@ import {
 } from "recharts";
 import { dashboardData as fallbackDashboardData, severityFromCvss } from "./data/dashboardData";
 import "./App.css";
+import CertInDirectory from "./CertInDirectory";
 
 const iconByName = { monitor: Monitor, router: Router, network: Network, server: Server, database: Database, shield: Shield, layers: Layers3, wifi: Wifi, antivirus: Shield, eps: Shield };
 function proposedIconFor(category) {
@@ -72,6 +73,7 @@ function CustomChartTooltip({ active, payload, label, percentText }) {
 }
 function App() {
   const [dashboardData, setDashboardData] = useState(fallbackDashboardData);
+  const [activeView, setActiveView] = useState("intelligence");
   const [showExistingInfrastructure, setShowExistingInfrastructure] = useState(false);
   const [showProposedInfrastructure, setShowProposedInfrastructure] = useState(false);
   const [showRestructureInfrastructure, setShowRestructureInfrastructure] = useState(false);
@@ -106,8 +108,8 @@ function App() {
   ];
 
   return <div className="app-shell">
-    <aside className="sidebar"><div className="brand"><span className="brand-mark"><Layers3 size={19}/></span><span className="brand-copy"><strong>PrismSuite</strong><small>INTELLIGENCE</small></span></div><div className="nav-caption">MANAGEMENT</div><nav><a className="active"><LayoutDashboard size={17}/> Intelligence Overview</a></nav><div className="sidebar-foot"><span className="sidebar-status-dot"/> Portfolio analytics</div></aside>
-    <main className="main"><div className="dashboard">
+    <aside className="sidebar"><div className="brand"><span className="brand-mark"><Layers3 size={19}/></span><span className="brand-copy"><strong>PrismSuite</strong><small>INTELLIGENCE</small></span></div><div className="nav-caption">MANAGEMENT</div><nav><button type="button" className={activeView === "intelligence" ? "active" : ""} onClick={() => setActiveView("intelligence")}><LayoutDashboard size={17}/> Intelligence Overview</button><button type="button" className={activeView === "certin" ? "active" : ""} onClick={() => setActiveView("certin")}><Building2 size={17}/> CERT-In Directory</button></nav><div className="sidebar-foot"><span className="sidebar-status-dot"/> Portfolio analytics</div></aside>
+    <main className="main">{activeView === "certin" ? <CertInDirectory/> : <div className="dashboard">
       <header className="page-heading"><div><span className="eyebrow">IT INFRASTRUCTURE ANALYTICS</span><h1>PrismSuite Intelligence</h1><p>What the audits found, what ITCraft proposed, and what clients included in their PIs.</p></div><span className="portfolio-chip"><Building2 size={15}/>Aggregated portfolio</span></header>
       {dashboardData.mode === "demo" && <div className="demo-banner"><Sparkles size={16}/><span><strong>DEMO DATA</strong> Illustrative preview only. Figures are not live audit or client data.</span></div>}
       <section className="dashboard-section overview-section"><SectionHeading number="01" title="Portfolio Overview" description="A snapshot of the three stages across the audit portfolio."/><div className="metric-grid">
@@ -126,7 +128,7 @@ function App() {
       <section className="dashboard-section"><SectionHeading number="07" title="Critical CVE Analysis" description="Distinct vulnerabilities from the audit reports, grouped by CVSS severity." source="SOURCE: IT AUDIT REPORTS"/><div className="severity-grid">{[ ["Critical", severityCounts.Critical, "critical"], ["High", severityCounts.High, "high"], ["Medium", severityCounts.Medium, "medium"], ["Low", severityCounts.Low, "low"], ["Unscored", severityCounts.Unscored, "unscored"] ].map(([label, value, tone]) => <article className={`severity-card ${tone}`} key={label}><span>{label === "Unscored" ? "CVSS not provided" : `${label} severity`}</span><strong>{value}</strong><small>{label === "Critical" ? "CVSS 9.0–10.0" : label === "High" ? "CVSS 7.0–8.9" : label === "Medium" ? "CVSS 4.0–6.9" : label === "Low" ? "CVSS 0.0–3.9" : "Score absent from report"}</small></article>)}</div><div className="table-card"><div className="table-title"><div><h3>Vulnerability findings</h3><p>{dashboardData.cves.length} distinct CVE records · affected audit reports aggregated</p></div></div><div className="table-scroll"><table><thead><tr><th>CVE ID</th><th>Vulnerability name</th><th>CVSS score</th><th>Severity</th><th>Affected audit reports</th></tr></thead><tbody>{dashboardData.cves.map((cve) => { const severity = severityFromCvss(cve.cvss); return <tr key={cve.id}><td className="cve-id">{cve.id}</td><td>{cve.name}</td><td><strong>{cve.cvss == null ? "Not provided" : Number(cve.cvss).toFixed(1)}</strong></td><td><span className={`severity-tag ${severity.toLowerCase()}`}>{severity}</span></td><td>{cve.affectedReports}</td></tr>; })}</tbody></table></div></div><p className="method-note">Severity derived from CVSS: Critical 9.0–10.0; High 7.0–8.9; Medium 4.0–6.9; Low 0.0–3.9. CVEs without a report score remain unscored.</p></section>
       <section className="dashboard-section insights-section"><SectionHeading number="08" title="Intelligence Insights" description="Portfolio observations calculated from the currently loaded dashboard data."/><div className="insights-grid">{insights.map(({ icon: Icon, title, text }) => <article className="insight-card" key={title}><span className="insight-icon"><Icon size={17}/></span><div><h3>{title}</h3><p>{text}</p></div></article>)}</div></section>
       <footer className="dashboard-footer"><span>PrismSuite Intelligence</span><span>Aggregated portfolio view · No organization names displayed</span></footer>
-    </div></main>
+    </div>}</main>
   </div>;
 }
 export default App;
