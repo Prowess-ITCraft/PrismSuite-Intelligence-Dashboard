@@ -1,0 +1,17 @@
+{
+  "organization": { "client_code": "Client_01", "client_name": "REPLACE_WITH_CLIENT_NAME", "audit_date": null, "phase": "Existing" },
+  "assets": [
+    { "category": "Endpoints", "quantity": 80 },
+    { "category": "Routers", "quantity": 14 },
+    { "category": "Switches", "quantity": 17 },
+    { "category": "Access Points", "quantity": null },
+    { "category": "Servers", "quantity": 4 },
+    { "category": "Backup Device", "quantity": 2 },
+    { "category": "Phoenix ODR", "quantity": 0 },
+    { "category": "Firewall", "quantity": 4 }
+  ],
+  "cves": [
+    { "cve_id": "CVE-2025-10230", "name": "Samba WINS hook command injection", "cvss": 10.0 },
+    { "cve_id": "CVE-2017-17663", "name": "mini_httpd buffer overflow", "cvss": 9.8 }
+  ]
+}

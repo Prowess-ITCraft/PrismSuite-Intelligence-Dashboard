@@ -1,0 +1,12 @@
+{
+  "organization": { "client_code": "Client_01", "client_name": "REPLACE_WITH_CLIENT_NAME", "phase": "Proposed" },
+  "items": [
+    { "category": "Sanitization", "quantity": 24, "unit": "licenses" },
+    { "category": "EPS / XDR", "quantity": 24, "unit": "licenses" },
+    { "category": "Firewall", "quantity": 1, "unit": "device" },
+    { "category": "Server OS", "quantity": 1, "unit": "license" },
+    { "category": "NAS / Backup", "quantity": 1, "unit": "device" },
+    { "category": "Phoenix ODR", "quantity": 1, "unit": "service" },
+    { "category": "Other recommended items", "quantity": 1, "unit": "line item" }
+  ]
+}

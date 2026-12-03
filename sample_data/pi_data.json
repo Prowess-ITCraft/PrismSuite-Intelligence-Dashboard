@@ -1,0 +1,14 @@
+{
+  "organization": { "client_code": "Client_01", "client_name": "REPLACE_WITH_CLIENT_NAME", "phase": "Restructure" },
+  "items": [
+    { "category": "Sanitization", "quantity": 24, "unit": "licenses", "status": "confirmed" },
+    { "category": "EPS / XDR", "quantity": 12, "unit": "licenses", "status": "confirmed" },
+    { "category": "Router", "quantity": null, "unit": "device", "status": "not-in-boq" },
+    { "category": "Switch", "quantity": null, "unit": "device", "status": "not-in-boq" },
+    { "category": "Firewall", "quantity": 1, "unit": "device", "status": "confirmed" },
+    { "category": "Server OS", "quantity": null, "unit": "license", "status": "not-confirmed" },
+    { "category": "NAS / Backup", "quantity": 0, "unit": "device", "status": "confirmed" },
+    { "category": "Phoenix ODR", "quantity": null, "unit": "service", "status": "pending" },
+    { "category": "Other recommended items", "quantity": null, "unit": "line item", "status": "pending" }
+  ]
+}
